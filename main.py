@@ -91,12 +91,23 @@ def scrape_foa_data(url: str) -> dict:
         foa_data["foa_id"] = f"gen-{uuid.uuid4().hex[:8]}"
         foa_data["title"] = page_title.split("|")[0].strip()
 
-    # 2. Description (Synopsis)
-    # Find text between "Synopsis of Program:" and the next major section
-    synopsis_match = re.search(r'Synopsis of Program:(.*?)(?=Cognizant Program Officer\(s\):|Award Information)', page_text, re.IGNORECASE)
-    if synopsis_match:
-        # Grab the first 500 characters to keep our JSON clean
-        foa_data["description"] = synopsis_match.group(1).strip()[:500] + "..."
+    # 2. Description (Advanced Heading-Based DOM Traversal)
+    # Instead of regex on raw text, we find the specific HTML header and grab the sibling elements
+    synopsis_header = soup.find(lambda tag: tag.name in ['strong', 'h2', 'h3', 'span'] and 'Synopsis of Program:' in tag.get_text())
+    
+    if synopsis_header:
+        description_text = ""
+        # Traverse the HTML tree until we hit the next major section
+        for sibling in synopsis_header.find_next_siblings():
+            if sibling.name in ['h2', 'h3'] or (sibling.name == 'strong' and 'Award Information' in sibling.get_text()):
+                break
+            description_text += sibling.get_text(separator=' ', strip=True) + " "
+        foa_data["description"] = description_text.strip()[:500] + "..."
+    else:
+        # Fallback to our original regex if the DOM structure is completely broken
+        synopsis_match = re.search(r'Synopsis of Program:(.*?)(?=Cognizant Program Officer\(s\):|Award Information)', page_text, re.IGNORECASE)
+        if synopsis_match:
+            foa_data["description"] = synopsis_match.group(1).strip()[:500] + "..."
 
     # 3. Close Date (Parsing to ISO Format)
     # Look for deadline dates formatted like "October 24, 2023"

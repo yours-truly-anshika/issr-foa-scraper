@@ -1,18 +1,17 @@
 [
     {
-        "foa_id": "NSF 23-561",
-        "title": "Computer and Information Science and Engineering : Core Programs (Future CoRe)",
+        "foa_id": "NSF 26-505",
+        "title": "National Quantum and Nanotechnology Infrastructure (NQNI)",
         "agency": "National Science Foundation (NSF)",
         "open_date": "TBD",
-        "close_date": "2023-02-22",
-        "eligibility": "...",
-        "description": "The NSF CISE Directorate supports research and education projects that develop new knowledge in all aspects of computing, communications, and information science and engineering, as well as advanced cyberinfrastructure, through the following core programs: Division of Computing and Communication Foundations (CCF): Algorithmic Foundations (AF) program; Communications and Information Foundations (CIF) program; Foundations of Emerging Technologies (FET) program; and Software and Hardware Foundation...",
-        "award_range": "$280,000,000 Dependent upon the availability of funds.",
-        "source_url": "https://www.nsf.gov/pubs/2023/nsf23561/nsf23561.htm",
+        "close_date": "2026-02-13",
+        "eligibility": "The categories of proposers eligible to submit proposals to the National Science Foundation are identified in the NSF Proposal & Award Policies & Procedures Guide (PAPPG), Chapter I.E. Unaffiliated in...",
+        "description": "The U.S. National Science Foundation (NSF) National Quantum and Nanotechnology Infrastructure (NQNI) program will empower researchers nationwide to advance critical and emerging technologies. Through NQNI, NSF will establish an open-access network of research facilities to spur innovations in future quantum technologies, semiconductors, artificial intelligence, manufacturing, biotechnology, and other areas of national priority. The NQNI solicitation establishes a competition for a network of uni...",
+        "award_range": "$60,000,000 to $100,000,000 The NQNI program will support awards funded at different levels as motiv",
+        "source_url": "https://www.nsf.gov/funding/opportunities/nqni-national-quantum-nanotechnology-infrastructure/nsf26-505/solicitation",
         "tags": [
-            "Computer Science",
-            "Infrastructure",
-            "Core Research"
+            "Machine Learning",
+            "Infrastructure"
         ]
     }
 ]
