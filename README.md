@@ -16,7 +16,7 @@ This script is a modular, automated pipeline that ingests a Funding Opportunity 
 
 1. **Clone the repository and enter the directory:**
    ```bash
-   git clone <your-repo-link>
+   git clone https://github.com/yours-truly-anshika/issr-foa-scraper
    cd issr-foa-scraper
    ```
 
@@ -37,7 +37,7 @@ This script is a modular, automated pipeline that ingests a Funding Opportunity 
 Run the pipeline via the CLI by passing a target FOA URL and an output directory:
  
    ```bash
-   python main.py --url "[https://www.nsf.gov/pubs/2023/nsf23561/nsf23561.htm](https://www.nsf.gov/pubs/2023/nsf23561/nsf23561.htm)" --out_dir ./out
+   python main.py --url "https://www.nsf.gov/funding/opportunities/nqni-national-quantum-nanotechnology-infrastructure/nsf26-505/solicitation" --out_dir ./out
    ```
 
 ## Future Roadmap (GSoC Proposal)
